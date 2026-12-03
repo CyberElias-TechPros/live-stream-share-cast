@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 const files = {
   protocol: await readFile('src/lib/offlinePeer.ts', 'utf8'),
   ui: await readFile('src/components/OfflineBrowserRoom.tsx', 'utf8'),
-  app: await readFile('src/App.tsx', 'utf8'),
+  app: await readFile('pages/offline.tsx', 'utf8'),
   worker: await readFile('public/push-sw.js', 'utf8'),
   docs: await readFile('docs/OFFLINE-LAN.md', 'utf8'),
 };
@@ -17,9 +17,9 @@ assert.doesNotMatch(files.protocol, /integrations\/api|requestWebSocketTicket|ap
 assert.match(files.ui, /No Worker, API, STUN, TURN, CDN/);
 assert.match(files.ui, /getUserMedia/);
 assert.match(files.ui, /copyText/);
-assert.match(files.app, /path="\/offline"/);
-assert.match(files.worker, /!url\.pathname\.startsWith\('\/api\/'\)/);
-assert.match(files.worker, /request\.destination !== 'video'/);
+assert.match(files.app, /@\/pages\/Offline/);
+assert.match(files.worker, /url\.pathname === '\/offline'/);
+assert.match(files.worker, /url\.pathname\.startsWith\('\/_next\/static\/'\)/);
 assert.match(files.docs, /Android ↔ Android/);
 assert.match(files.docs, /Browser ↔ browser setup/);
 

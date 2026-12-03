@@ -1,12 +1,12 @@
 # I'm Live — live-stream-share-cast
 
-Peer-to-peer live streaming on the edge: a React/Vite SPA in front of a single
+Peer-to-peer live streaming on the edge: a Next.js app in front of a single
 Cloudflare Worker that owns auth, the database, storage, realtime chat and WebRTC
 signalling. Media never touches the server — broadcaster and viewers exchange SDP
 through a Durable Object and then stream directly to each other.
 
 ```
-React + Vite (SPA)                 Cloudflare Worker (Hono)
+Next.js (Pages Router)             Cloudflare Worker (Hono)
 ──────────────                     ─────────────────────────────
 pages / components  ── /api/* ──►  REST routes ──► D1   (schema + data)
 integrations/api/client ── WS ──►  /api/ws/chat  ──► Durable Object (chat, presence)
@@ -16,7 +16,7 @@ services/*                        /api/ws/signal ──► Durable Object (offer
                                              └── media flows peer-to-peer
 ```
 
-* **Frontend:** React 18, Vite, TypeScript, Tailwind + shadcn/ui, React Query,
+* **Frontend:** React 18, Next.js, TypeScript, Tailwind + shadcn/ui, React Query,
   Recharts.
 * **Backend:** Cloudflare Workers (Hono), D1 (SQLite), R2, Durable Objects,
   Cron Triggers — see [`worker/README.md`](./worker/README.md).
@@ -60,8 +60,11 @@ offline modes**:
 
 ## Running the full stack locally
 
-Two processes: the Worker API on `:8787` and Vite on `:8080` (Vite proxies
-`/api`, so WebSockets and cookies behave exactly like production).
+Two processes: the Worker API on `:8787` and Next.js on `:8080` (Next proxies
+`/api`). On platforms that do not proxy WebSocket upgrades, set
+`NEXT_PUBLIC_WS_BASE` to the Worker WebSocket origin and allow the frontend
+origin on the Worker. The backend still requires its Cloudflare bindings; it has
+not been rewritten as Next.js route handlers.
 
 ```bash
 # ── terminal 1 — API ─────────────────────────────────────────────
@@ -94,13 +97,13 @@ curl -X POST http://127.0.0.1:8787/api/admin/cleanup \
 
 | Command                | Where  | What                                            |
 | ---------------------- | ------ | ----------------------------------------------- |
-| `npm run dev`          | root   | Vite dev server on `:8080` (proxies `/api`)      |
+| `npm run dev`          | root   | Next.js dev server on `:8080` (proxies `/api`)      |
 | `npm run dev:api`      | root   | the Worker API on `:8787`                        |
-| `npm run build`        | root   | production SPA build → `dist/`                   |
+| `npm run build`        | root   | production Next.js build → `.next/`                   |
 | `npm run lint`         | root   | ESLint                                           |
 | `npm run db:migrate`   | root   | apply migrations locally                         |
 | `npm run seed`         | root   | seed demo data                                   |
-| `npm run typecheck`    | root   | type-check the SPA                               |
+| `npm run typecheck`    | root   | type-check the Next.js app                               |
 | `npm run verify`       | root   | frontend/Worker typecheck, lint, offline/route/payment contracts, build, and local migration gate |
 | `npm run test:api`     | root   | end-to-end REST contract suite (needs a running API; `LSC_TEST_ADMIN_TOKEN` adds the operator checks) |
 | `npm run test:realtime`| root   | chat + WebRTC signalling suite                   |
@@ -116,13 +119,13 @@ curl -X POST http://127.0.0.1:8787/api/admin/cleanup \
 
 Push to `main` and `.github/workflows/deploy-worker.yml` typechecks, applies D1
 migrations and deploys the Worker (needs `CLOUDFLARE_API_TOKEN` +
-`CLOUDFLARE_ACCOUNT_ID`). Build the SPA with `npm run build` and host `dist/`
-on Pages/Vercel — details and the full secrets matrix are in
+`CLOUDFLARE_ACCOUNT_ID`). Deploy the Next.js app on a Node.js host or Vercel with `API_TARGET` set to the Worker origin and `NEXT_PUBLIC_WS_BASE` set to its WebSocket origin. The Next.js app proxies HTTP requests; the existing Worker remains responsible for storage, REST endpoints, cron, and WebSockets. Details and the full secrets matrix are in
 [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md).
 
 ## Repository layout
 
 ```
+pages/                   Next.js routes and document/app entry points
 src/
 ├── components/          UI (player, creator studio, chat overlay, settings panels…)
 ├── contexts/            auth + stream providers

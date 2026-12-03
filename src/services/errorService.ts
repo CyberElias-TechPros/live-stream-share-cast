@@ -48,7 +48,7 @@ class ErrorService {
       context: { ...(context ?? {}), url: errorLog.url, userAgent: errorLog.userAgent },
     });
 
-    if (import.meta.env.DEV) {
+    if (process.env.NODE_ENV === 'development') {
       console.error('Error logged:', errorLog);
     }
   }

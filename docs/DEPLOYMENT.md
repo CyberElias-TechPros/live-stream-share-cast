@@ -129,35 +129,30 @@ if `configurationIssues` is non-empty.
 
 ---
 
-## 2. Frontend
+## 2. Next.js application
+
+The Next.js Pages Router serves the web UI and proxies HTTP `/api/*` requests
+with a server-side rewrite. The Cloudflare Worker remains the backend: D1, R2,
+Durable Objects, WebSocket upgrades and scheduled cleanup still run there.
+This is not a standalone Next.js replacement for those Cloudflare services.
 
 ```bash
 npm ci
-cp .env.example .env            # VITE_API_BASE=/api by default
-npm run build                   # → dist/
+cp .env.example .env.local
+# Set API_TARGET to the deployed Worker origin (no /api suffix).
+# Set NEXT_PUBLIC_WS_BASE to its wss:// origin (no /api suffix).
+npm run build
+npm start
 ```
 
-Hosting options:
-
-* **Same origin as the Worker** (recommended): bind the Worker's route to your
-  domain and let it serve `/api/*` while the SPA is served from Cloudflare Pages
-  on the same host. No CORS, WebSockets work unchanged.
-* **Split hosting**: set `VITE_API_BASE=https://<worker-host>/api` and
-  `VITE_WS_BASE=wss://<worker-host>/api`, then set `ALLOWED_ORIGINS` on the
-  Worker to the frontend origin(s).
-
-```bash
-# Cloudflare Pages
-npx wrangler pages deploy dist --project-name=live-stream-share-cast
-
-# Vercel
-vercel deploy --prod
-```
-
-Remember to rebuild the SPA after changing `VITE_*` values — they are compiled
-into the bundle. Runtime behaviour (features, limits, payment presets, captcha
-site key, push key, TURN status) comes from `GET /api/config` and therefore
-never needs a rebuild.
+Deploy to a Node.js host or Vercel using the Next.js framework. Configure both
+variables in the hosting environment before building. Vercel does not host
+WebSocket servers; clients connect directly to the Worker for chat/signalling.
+Include the frontend origin in the Worker's `ALLOWED_ORIGINS` and set `APP_URL`
+to the public frontend origin. Optionally use `NEXT_PUBLIC_API_BASE` for direct
+browser-to-Worker HTTP calls, with CORS configured. Public variables are embedded
+at build time; rebuild after changing them. The Worker and its secrets must be
+configured separately as described above.
 
 ---
 
@@ -184,7 +179,7 @@ npm run test:api                        # 109 REST/privacy checks across every j
 LSC_TEST_ADMIN_TOKEN=<operator jwt> npm run test:api   # + the operator console
 npm run test:realtime                   # 13 realtime checks: chat + signalling
 npm run test:api -- https://<worker-host>      # same suite against production
-npm run typecheck                       # SPA
+npm run typecheck                       # Next.js app
 npm --prefix worker run typecheck       # worker
 
 ---

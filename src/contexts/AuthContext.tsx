@@ -7,7 +7,7 @@
  */
 
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/navigation';
 import { api, tokenStore, ApiRequestError, SESSION_EXPIRED_EVENT } from '@/integrations/api/client';
 import { toUser } from '@/integrations/api/mappers';
 import type { User, UserPreferences } from '@/types';
@@ -110,7 +110,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
         description: 'You have successfully logged in',
       });
 
-      navigate('/');
+      // Login page redirects to the original protected destination.
     } catch (error) {
       console.error('Login error:', error);
       toast({

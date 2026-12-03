@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { formatDistanceToNow } from "date-fns";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
 import { Search, ArrowUpRight, Play, Radio } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -17,7 +17,7 @@ import type { WatchHistoryEntry, User } from "@/types";
 import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@/components/ui/skeleton";
 import { sceneBackground, SCENE_VIGNETTE, initials } from "@/utils/design";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/navigation";
 
 function StreamScene({ seed, title, letter }: { seed: string; title: string; letter: string }) {
   return (

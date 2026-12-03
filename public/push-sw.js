@@ -1,13 +1,13 @@
 /*
  * Shared app-shell and Web Push service worker.
  *
- * The cache is intentionally narrow: it only makes the SPA shell and its
+ * The cache is intentionally narrow: it only makes the offline room and its
  * static assets available for the fully-offline LAN room. API calls, auth,
  * WebSockets, signed media URLs, and uploads are never cached.
  */
 
-const SHELL_CACHE = 'imlive-shell-v1';
-const SHELL_FILES = ['/', '/manifest.webmanifest', '/app-icon.svg', '/favicon.ico'];
+const SHELL_CACHE = 'imlive-shell-v2';
+const SHELL_FILES = ['/offline', '/manifest.webmanifest', '/app-icon.svg', '/favicon.ico'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,28 +29,20 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  const isStaticAppRequest = request.method === 'GET'
-    && url.origin === self.location.origin
-    && !url.pathname.startsWith('/api/')
-    && request.destination !== 'audio'
-    && request.destination !== 'video';
-
-  if (!isStaticAppRequest) return;
+  // Only cache the offline room document and immutable Next assets. Never
+  // cache authenticated pages, API responses, query strings, or media.
+  const isOfflineDocument = request.mode === 'navigate' && url.pathname === '/offline' && !url.search;
+  const isStaticAsset = url.pathname.startsWith('/_next/static/') || ['/manifest.webmanifest', '/app-icon.svg', '/favicon.ico'].includes(url.pathname);
+  if (request.method !== 'GET' || url.origin !== self.location.origin || (!isOfflineDocument && !isStaticAsset)) return;
 
   event.respondWith(
     fetch(request).then((response) => {
       if (response.ok && response.type === 'basic') {
         const copy = response.clone();
-        caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
+        event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined));
       }
       return response;
-    }).catch(() => caches.match(request).then((cached) => {
-      if (cached) return cached;
-      // Vite's SPA fallback is the cached root document. This makes a deep
-      // route such as /offline reopen while the network is disconnected.
-      if (request.mode === 'navigate') return caches.match('/');
-      return Response.error();
-    })),
+    }).catch(() => caches.match(request).then((cached) => cached || Response.error())),
   );
 });
 

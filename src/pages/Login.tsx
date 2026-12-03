@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,7 +27,8 @@ export default function Login() {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated && !isLoading) {
-      const from = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname || "/stream";
+      const next = new URLSearchParams(location.search).get("next");
+      const from = next?.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : "/stream";
       navigate(from, { replace: true });
     }
   }, [isAuthenticated, isLoading, navigate, location]);

@@ -1,3 +1,5 @@
+> Historical implementation audit: references to Vite and SPA hosting below predate the Next.js migration. See README.md and DEPLOYMENT.md for current commands and architecture.
+
 # I'm Live — web + Android implementation roadmap
 
 > **Living execution checklist.** Source-verified on **2026-11-25 UTC** against
