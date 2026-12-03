@@ -1,6 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/navigation';
 import { WifiOff, RefreshCw } from 'lucide-react';
 import { telemetry } from '@/lib/telemetry';
 
@@ -73,7 +73,7 @@ class ErrorBoundary extends Component<Props, State> {
                 </Button>
               </Link>
             </div>
-            {import.meta.env.DEV && this.state.error && (
+            {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="mt-6 text-left">
                 <summary className="cursor-pointer text-sm text-muted-foreground">
                   Error details

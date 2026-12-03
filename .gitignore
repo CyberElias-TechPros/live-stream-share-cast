@@ -27,3 +27,8 @@ dist-ssr
 worker/.wrangler
 worker/.dev.vars
 .mf
+
+# Next.js
+.next/
+*.tsbuildinfo
+next-env.d.ts

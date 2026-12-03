@@ -2,9 +2,15 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const vercel = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+const nextConfig = await readFile(new URL('../next.config.mjs', import.meta.url), 'utf8');
 const worker = await readFile(new URL('../worker/wrangler.jsonc', import.meta.url), 'utf8');
 const headers = vercel.headers?.find((entry) => entry.source === '/(.*)')?.headers ?? [];
 const values = Object.fromEntries(headers.map(({ key, value }) => [key.toLowerCase(), value]));
+
+assert.equal(vercel.framework, 'nextjs');
+assert.ok(!vercel.rewrites, 'Next.js owns API routing; no SPA fallback should override it');
+assert.match(nextConfig, /process\.env\.API_TARGET/);
+assert.match(nextConfig, /source: '\/api\/:path\*'/);
 
 for (const key of ['content-security-policy', 'referrer-policy', 'x-content-type-options', 'x-frame-options', 'permissions-policy', 'strict-transport-security']) {
   assert.ok(values[key], `Vercel must set ${key}`);

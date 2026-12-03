@@ -7,7 +7,7 @@
  *   • every helper returns parsed JSON and throws `ApiRequestError` otherwise
  */
 
-const rawBase = (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/+$/, '') || '/api';
+const rawBase = (process.env.NEXT_PUBLIC_API_BASE as string | undefined)?.replace(/\/+$/, '') || '/api';
 
 /** Base URL (or path) for REST calls, e.g. `/api` or `https://api.example.com/api`. */
 export const API_BASE = rawBase;
@@ -17,13 +17,13 @@ const API_PREFIX = /^https?:\/\//.test(rawBase) ? new URL(rawBase).pathname.repl
 
 /**
  * Origin (scheme + host, **no** path) for WebSocket upgrades — same origin when
- * the API is proxied by Vite.
+ * the API is proxied by Next.js.
  */
 export const WS_BASE =
-  (import.meta.env.VITE_WS_BASE as string | undefined)?.replace(/\/+$/, '') ||
+  (process.env.NEXT_PUBLIC_WS_BASE as string | undefined)?.replace(/\/+$/, '') ||
   (/^https?:\/\//.test(rawBase)
     ? `${rawBase.replace(/^http/, 'ws').split('/').slice(0, 3).join('/')}`
-    : `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}`);
+    : typeof window !== 'undefined' ? `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}` : '');
 
 const ACCESS_KEY = 'lsc.access_token';
 const REFRESH_KEY = 'lsc.refresh_token';

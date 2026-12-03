@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/navigation';
 import { formatDistanceToNow } from 'date-fns';
 import { Ban, Flag, MessageSquare, Shield, ShieldAlert, ShieldCheck, Trash2, UserX } from 'lucide-react';
 import Navigation from '@/components/Navigation';

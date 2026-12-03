@@ -1,6 +1,6 @@
 
 import { ReactNode, useEffect } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from '@/lib/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from '@/hooks/use-toast';
 
@@ -37,6 +37,14 @@ export default function ProtectedRoute({
     }
   }, [isAuthenticated, isLoading, requireStreamer, user, navigate]);
   
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      navigate(`${redirectTo}?next=${encodeURIComponent(location.pathname + location.search)}`, { replace: true });
+    } else if (!isLoading && requireStreamer && !user?.isStreamer) {
+      navigate('/settings', { replace: true });
+    }
+  }, [isLoading, isAuthenticated, requireStreamer, user, navigate, redirectTo, location]);
+
   if (isLoading) {
     // Show loading state while checking authentication
     return (
@@ -48,12 +56,12 @@ export default function ProtectedRoute({
   
   if (!isAuthenticated) {
     // Redirect to login if not authenticated
-    return <Navigate to={redirectTo} state={{ from: location }} replace />;
+    return null;
   }
   
   if (requireStreamer && !user?.isStreamer) {
     // Redirect to settings if streamer status is required but user is not a streamer
-    return <Navigate to="/settings" replace />;
+    return null;
   }
   
   // Render children if all requirements are met

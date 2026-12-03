@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from '@/lib/navigation';
 import { formatDistanceToNow } from 'date-fns';
 import { Bell, BellRing, Check, CheckCheck, Radio, Trash2, UserPlus, MessageSquare, Heart, CalendarClock, ShieldAlert } from 'lucide-react';
 import Navigation from '@/components/Navigation';

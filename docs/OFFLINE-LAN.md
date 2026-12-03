@@ -16,10 +16,11 @@ use when a venue, classroom, event, or emergency network has no internet access.
 
 ## Browser ↔ browser setup
 
-1. Visit `/offline` on both devices while the app is online, or open it from a
-   previously cached app shell. The service worker caches the SPA shell and
-   static assets; it never caches API responses, credentials, recordings, or
-   media.
+1. Visit `/offline` on both devices while online, allow the service worker to
+   install, then reload `/offline` while still online so the Next.js scripts and
+   styles are cached. Keep the page open or reopen `/offline` after disconnecting.
+   Repeat this after deployments, which may change the required assets. The
+   service worker does not cache API responses, credentials, recordings, or media.
 2. Put both devices on the same reachable Wi-Fi/LAN. A guest network, client
    isolation, VPN, different subnet, or firewall can prevent host candidates from
    reaching one another.

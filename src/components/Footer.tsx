@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/navigation";
 import { Radio } from "lucide-react";
 import Reveal from "./Reveal";
 

@@ -148,7 +148,7 @@ export const platformService = {
           level: payload.level ?? 'error',
           source: payload.source ?? 'spa',
           url: payload.url ?? (typeof window !== 'undefined' ? window.location.href : undefined),
-          appVersion: import.meta.env.VITE_APP_VERSION ?? import.meta.env.MODE,
+          appVersion: process.env.NEXT_PUBLIC_APP_VERSION ?? process.env.NODE_ENV,
           context: payload.context,
         },
         { auth: true },

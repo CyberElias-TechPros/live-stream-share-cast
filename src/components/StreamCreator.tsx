@@ -29,7 +29,7 @@ import { liveStreamService } from "@/services/liveStreamService";
 import { streamService } from "@/services/streamService";
 import { LanStreamer } from "@/lib/lanStream";
 import { platformService } from "@/services/platformService";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "@/lib/navigation";
 import { useMutation } from "@tanstack/react-query";
 
 const MAX_BROWSER_CLOUD_RECORDING_BYTES = 500 * 1024 * 1024;

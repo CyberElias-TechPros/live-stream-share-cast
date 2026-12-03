@@ -1,5 +1,5 @@
 
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "@/lib/navigation";
 import Navigation from "@/components/Navigation";
 import StreamCreator from "@/components/StreamCreator";
 import ErrorBoundary from "@/components/ErrorBoundary";

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { Radio } from 'lucide-react';
 import { searchService } from '@/services/searchService';

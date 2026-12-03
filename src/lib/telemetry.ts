@@ -37,7 +37,7 @@ export const telemetry = {
 
   /** Buffered product event — surfaced to the console in development only. */
   event(name: string, data?: Record<string, unknown>): void {
-    if (import.meta.env.DEV) console.debug('[telemetry]', name, data ?? {});
+    if (process.env.NODE_ENV === 'development') console.debug('[telemetry]', name, data ?? {});
     buffer.push({ name, data, at: new Date().toISOString() });
     if (buffer.length > MAX_BUFFERED_EVENTS) buffer = buffer.slice(-MAX_BUFFERED_EVENTS);
     scheduleFlush();
