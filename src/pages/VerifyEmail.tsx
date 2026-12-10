@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from '@/lib/navigation';
 import { AlertCircle, BadgeCheck, Loader2, MailCheck, Send } from 'lucide-react';
 import AuthLayout from '@/components/AuthLayout';
 import { Button } from '@/components/ui/button';

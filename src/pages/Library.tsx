@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/navigation';
 import { formatDistanceToNow } from 'date-fns';
 import { Clock, Film, ImagePlus, Play, Search, ShieldAlert, Trash2, Pencil, Scissors, Eye, Lock, Globe, Link2 } from 'lucide-react';
 import Navigation from '@/components/Navigation';

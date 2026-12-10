@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/navigation";
 import { VolumeX } from "lucide-react";
 import { ambientAudio, sceneForPath } from "@/lib/ambientAudio";
 

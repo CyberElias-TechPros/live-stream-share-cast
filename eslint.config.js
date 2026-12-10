@@ -5,7 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist"] },
+  { ignores: ["dist", ".next", "next-env.d.ts"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
@@ -27,7 +27,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/components/ui/**/*.{ts,tsx}", "src/contexts/*.tsx"],
+    files: ["src/components/ui/**/*.{ts,tsx}", "src/contexts/*.tsx", "src/lib/navigation.tsx"],
     // These shared Radix/shadcn modules intentionally export component helpers
     // and hooks alongside components; Fast Refresh remains safe for them.
     rules: {

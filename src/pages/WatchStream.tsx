@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/navigation";
 import Navigation from "@/components/Navigation";
 import StreamViewer from "@/components/StreamViewer";
 import ErrorBoundary from "@/components/ErrorBoundary";

@@ -1,6 +1,6 @@
 # API reference
 
-Base path: `/api` on the Worker host (during development Vite proxies `/api` to
+Base path: `/api` on the Worker host (during development Next.js proxies `/api` to
 `:8787`). All responses are JSON; errors have the shape
 
 ```json
